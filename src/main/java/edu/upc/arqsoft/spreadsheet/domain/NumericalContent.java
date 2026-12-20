@@ -19,4 +19,10 @@ public class NumericalContent extends Content {
         }
         return String.valueOf(number);
     }
+
+    @Override
+    public double getNumericValue(Spreadsheet spreadsheet) {
+        return number;
+    }
+
 }

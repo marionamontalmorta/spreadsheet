@@ -81,4 +81,33 @@ public class SpreadsheetController {
             throw new IllegalStateException("No spreadsheet is open. Create or load one first.");
         }
     }
+
+    public String getCellValue(String coordinate) {
+        checkSpreadsheet();
+        return formatValue(Coordinate.parse(coordinate));
+    }
+
+    public String getCellValue(int column, int row) {
+        checkSpreadsheet();
+        return formatValue(Coordinate.of(column, row));
+    }
+
+    private String formatValue(Coordinate coordinate) {
+        String content = spreadsheet.getContentAsText(coordinate);
+        if (content.isEmpty()) {
+            return "";
+        }
+        try {
+            double value = spreadsheet.getValue(coordinate);
+            if (value % 1 == 0) {
+                return String.valueOf((long) value);
+            }
+            return String.valueOf(value);
+        } catch (RuntimeException e) {
+            if (!content.startsWith("=")) {
+                return content;
+            }
+            return "#ERROR";
+        }
+    }
 }

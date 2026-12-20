@@ -44,4 +44,6 @@ public abstract class Content {
     public String toString() {
         return getTextualRepresentation();
     }
+
+    public abstract double getNumericValue(Spreadsheet spreadsheet);
 }

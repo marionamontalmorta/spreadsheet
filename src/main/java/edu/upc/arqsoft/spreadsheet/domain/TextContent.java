@@ -16,4 +16,9 @@ public class TextContent extends Content {
     public String getTextualRepresentation() {
         return text;
     }
+
+    @Override
+    public double getNumericValue(Spreadsheet spreadsheet) {
+        throw new IllegalArgumentException("The text '" + text + "' is not a number");
+    }
 }

@@ -28,4 +28,46 @@ public class Function extends Operand {
     public List<Argument> getArguments() {
         return arguments;
     }
+
+    @Override
+    public double evaluate() {
+        List<Double> values = new ArrayList<>();
+        for (Argument argument : arguments) {
+            values.addAll(argument.getValues());
+        }
+        if (name.equals("SUMA")) {
+            double total = 0;
+            for (double v : values) {
+                total = total + v;
+            }
+            return total;
+        }
+        if (name.equals("MAX")) {
+            double max = values.get(0);
+            for (double v : values) {
+                if (v > max) {
+                    max = v;
+                }
+            }
+            return max;
+        }
+        if (name.equals("MIN")) {
+            double min = values.get(0);
+            for (double v : values) {
+                if (v < min) {
+                    min= v;
+                }
+            }
+            return min;
+        }
+        if (name.equals("PROMEDIO")) {
+            double l = values.size();
+            double total = 0;
+            for (double v : values) {
+                total = total + v;
+            }
+            return total/l;
+        }
+        throw new IllegalArgumentException("Unknown function: " + name);
+    }
 }

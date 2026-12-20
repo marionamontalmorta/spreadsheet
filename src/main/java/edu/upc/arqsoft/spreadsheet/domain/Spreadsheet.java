@@ -1,11 +1,13 @@
 package edu.upc.arqsoft.spreadsheet.domain;
-
+import java.util.Set;
+import java.util.HashSet;
 import java.util.HashMap;
 import java.util.Map;
 
 public class Spreadsheet {
 
     private final Map<Coordinate, Cell> cells = new HashMap<>();
+    private final Set<Coordinate> evaluating = new HashSet<>();
 
     public void setContent(Coordinate coordinate, String text) {
         if (text == null || text.isEmpty()) {
@@ -17,7 +19,18 @@ public class Spreadsheet {
             cell = new Cell(coordinate);
             cells.put(coordinate, cell);
         }
+        Content oldContent = cell.getContent();
         cell.setContent(Content.fromText(text));
+        try {
+            getValue(coordinate);
+        } catch (IllegalStateException e) {
+            if (oldContent == null) {
+                cells.remove(coordinate);
+            } else {
+                cell.setContent(oldContent);
+            }
+            throw e;
+        } catch (RuntimeException e) {}
     }
 
     public String getContentAsText(Coordinate coordinate) {
@@ -46,5 +59,21 @@ public class Spreadsheet {
             max = Math.max(max, coordinate.getColumnIndex());
         }
         return max;
+    }
+
+    public double getValue(Coordinate coordinate) {
+        Cell cell = cells.get(coordinate);
+        if (cell == null) {
+            return 0;
+        }
+        if (evaluating.contains(coordinate)) {
+            throw new IllegalStateException("Circular reference in " + coordinate);
+        }
+        evaluating.add(coordinate);
+        try {
+            return cell.getContent().getNumericValue(this);
+        } finally {
+            evaluating.remove(coordinate);
+        }
     }
 }

@@ -30,6 +30,10 @@ public class TextUI {
                     viewCell();
                 } else if (option.equals("6")) {
                     showSpreadsheet();
+                } else if (option.equals("7")) {
+                    viewCellValue();
+                } else if (option.equals("8")) {
+                    showSpreadsheetValues();
                 } else if (option.equals("0")) {
                     exit = true;
                 } else {
@@ -41,7 +45,7 @@ public class TextUI {
                 System.out.println("Error: " + e.getMessage());
             }
         }
-        System.out.println("Bye!");
+        System.out.println("Bye! See u later alligator");
     }
 
     private void showMenu() {
@@ -53,6 +57,8 @@ public class TextUI {
         System.out.println("4. Edit a cell");
         System.out.println("5. View the content of a cell");
         System.out.println("6. Show the spreadsheet");
+        System.out.println("7. Show the value of a cell");
+        System.out.println("8. Show all the spreadsheet values in table shape");
         System.out.println("0. Exit");
     }
 
@@ -176,5 +182,40 @@ public class TextUI {
             result = result + " ";
         }
         return result;
+    }
+
+    private void viewCellValue() {
+        if (!checkSpreadsheetOpen()) {
+            return;
+        }
+        String coordinate = ask("Cell (e.g. A1): ");
+        String value = controller.getCellValue(coordinate);
+        if (value.isEmpty()) {
+            System.out.println("The cell " + coordinate.toUpperCase() + " is empty.");
+        } else {
+            System.out.println("Value of " + coordinate.toUpperCase() + ": " + value);
+        }
+    }
+
+    private void showSpreadsheetValues() {
+        if (!checkSpreadsheetOpen()) {
+            return;
+        }
+        if (controller.isSpreadsheetEmpty()) {
+            System.out.println("The spreadsheet is empty.");
+            return;
+        }
+        String header = pad("");
+        for (int column = 1; column <= controller.getMaxColumn(); column++) {
+            header = header + pad(controller.getColumnName(column));
+        }
+        System.out.println(header);
+        for (int row = 1; row <= controller.getMaxRow(); row++) {
+            String line = pad(String.valueOf(row));
+            for (int column = 1; column <= controller.getMaxColumn(); column++) {
+                line = line + pad(controller.getCellValue(column, row));
+            }
+            System.out.println(line);
+        }
     }
 }

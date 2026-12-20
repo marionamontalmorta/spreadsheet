@@ -1,4 +1,10 @@
 package edu.upc.arqsoft.spreadsheet.domain.formula;
 
-public abstract class Operand extends Argument {
+import java.util.List;
+
+public abstract class Operand extends Argument implements Expression{
+    @Override
+    public List<Double> getValues() {
+        return List.of(evaluate());
+    }
 }

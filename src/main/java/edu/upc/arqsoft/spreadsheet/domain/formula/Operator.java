@@ -14,4 +14,19 @@ public class Operator {
     public char getSymbol() {
         return symbol;
     }
+
+    public double apply(double a, double b) {
+        if (symbol == '+') {
+            return a + b;
+        } else if (symbol == '-') {
+            return a - b;
+        } else if (symbol == '*') {
+            return a * b;
+        } else {
+            if (b == 0) {
+                throw new ArithmeticException("Division by zero");
+            }
+            return a / b;
+        }
+    }
 }
